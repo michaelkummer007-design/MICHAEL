@@ -3,341 +3,263 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>שלום מיכאל - ניהול תקציב חכם</title>
+    <title>ניהול זמן וחיסכון - מיכאל</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;600;700&display=swap" rel="stylesheet">
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Assistant:wght@200;400;700;800&display=swap');
         body {
             font-family: 'Assistant', sans-serif;
-            background-color: #f8fafc;
+            background-color: #f0f9ff;
+            color: #1e293b;
         }
-        .time-card {
-            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+        .glass-card {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(186, 230, 253, 0.5);
+            border-radius: 1.5rem;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
         }
-        .fade-in {
-            animation: fadeIn 0.5s ease-out forwards;
+        .gradient-text {
+            background: linear-gradient(90deg, #0ea5e9, #38bdf8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
         }
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
+        .nav-link {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .nav-link:hover {
+            color: #0ea5e9;
+            transform: translateY(-2px);
+        }
+        .nav-link.active {
+            color: #0ea5e9;
+            font-weight: 700;
+            border-bottom: 2px solid #0ea5e9;
+        }
+        .hidden-section {
+            display: none;
+        }
+        .timer-unit {
+            background: #e0f2fe;
+            padding: 1rem;
+            border-radius: 1rem;
+            min-width: 80px;
+            text-align: center;
         }
     </style>
 </head>
-<body class="text-slate-800">
+<body class="min-h-screen">
 
-    <!-- Header -->
-    <header class="bg-white border-b border-sky-100 p-4 sticky top-0 z-50 shadow-sm">
-        <div class="max-w-6xl mx-auto flex justify-between items-center">
-            <div class="flex items-center gap-6">
-                <h1 class="text-xl font-bold bg-gradient-to-l from-sky-600 to-sky-400 bg-clip-text text-transparent">
-                    שלום מיכאל
-                </h1>
-                <nav class="hidden md:flex gap-4">
-                    <button onclick="showTab('time')" id="btn-time" class="nav-btn flex items-center gap-2 px-4 py-2 rounded-full text-sm transition bg-sky-100 text-sky-700 font-bold">
-                        <i class="fas fa-clock"></i> זמן
-                    </button>
-                    <button onclick="showTab('savings')" id="btn-savings" class="nav-btn flex items-center gap-2 px-4 py-2 rounded-full text-sm transition text-slate-500 hover:bg-slate-100">
-                        <i class="fas fa-piggy-bank"></i> חיסכון
-                    </button>
-                    <button onclick="showTab('stats')" id="btn-stats" class="nav-btn flex items-center gap-2 px-4 py-2 rounded-full text-sm transition text-slate-500 hover:bg-slate-100">
-                        <i class="fas fa-chart-line"></i> מדדים
-                    </button>
-                </nav>
-            </div>
-            <div class="w-10 h-10 rounded-full bg-sky-200 border-2 border-white flex items-center justify-center text-sky-700 font-bold shadow-sm">
-                מ
-            </div>
+    <!-- Header / Navigation -->
+    <header class="p-6 flex justify-between items-center max-w-6xl mx-auto">
+        <div class="flex gap-6 items-center">
+            <nav class="flex gap-4 text-sm font-semibold text-slate-500">
+                <span onclick="showSection('time-section')" id="nav-time" class="nav-link active">זמן</span>
+                <span onclick="showSection('saving-section')" id="nav-saving" class="nav-link">חיסכון</span>
+                <span onclick="showSection('ai-section')" id="nav-ai" class="nav-link">ייעוץ AI</span>
+            </nav>
+        </div>
+        <div class="text-right">
+            <h1 class="text-2xl font-bold text-sky-500">שלום מיכאל</h1>
+            <p class="text-xs text-sky-400">ברוך הבא למערכת הניהול שלך</p>
         </div>
     </header>
 
     <main class="max-w-4xl mx-auto p-6">
         
-        <!-- Tab: Time -->
-        <section id="tab-time" class="tab-content py-20 flex flex-col items-center fade-in">
-            <h2 class="text-2xl text-slate-500 mb-8 font-light">עוד כמה זמן מגיע יום ראשון?</h2>
+        <!-- Time Section -->
+        <section id="time-section" class="space-y-8">
+            <div class="text-center space-y-4">
+                <h2 class="text-3xl font-bold text-slate-700">הספירה לאחור ליום ראשון</h2>
+                <div class="flex justify-center gap-4 text-4xl font-mono font-bold text-sky-600">
+                    <div class="timer-unit">
+                        <div id="t-hours">00</div>
+                        <div class="text-xs uppercase font-sans text-sky-400">שעות</div>
+                    </div>
+                    <span>:</span>
+                    <div class="timer-unit">
+                        <div id="t-minutes">00</div>
+                        <div class="text-xs uppercase font-sans text-sky-400">דקות</div>
+                    </div>
+                    <span>:</span>
+                    <div class="timer-unit">
+                        <div id="t-seconds">00</div>
+                        <div class="text-xs uppercase font-sans text-sky-400">שניות</div>
+                    </div>
+                </div>
+                <p id="days-summary" class="text-lg text-slate-500 pt-4"></p>
+            </div>
             
-            <div class="flex flex-wrap justify-center gap-4 md:gap-8">
-                <div class="flex flex-col items-center">
-                    <div class="w-20 h-24 md:w-28 md:h-32 bg-white rounded-3xl time-card flex items-center justify-center border border-sky-300 mb-2">
-                        <span id="days" class="text-4xl md:text-6xl font-black text-sky-600">00</span>
-                    </div>
-                    <span class="text-xs font-bold text-slate-400 uppercase tracking-widest">ימים</span>
-                </div>
-                <div class="hidden md:flex text-4xl text-sky-200 self-center font-bold pb-6">:</div>
-                <div class="flex flex-col items-center">
-                    <div class="w-20 h-24 md:w-28 md:h-32 bg-white rounded-3xl time-card flex items-center justify-center border border-sky-50 mb-2">
-                        <span id="hours" class="text-4xl md:text-6xl font-black text-sky-400">00</span>
-                    </div>
-                    <span class="text-xs font-bold text-slate-400 uppercase tracking-widest">שעות</span>
-                </div>
-                <div class="hidden md:flex text-4xl text-sky-200 self-center font-bold pb-6">:</div>
-                <div class="flex flex-col items-center">
-                    <div class="w-20 h-24 md:w-28 md:h-32 bg-white rounded-3xl time-card flex items-center justify-center border border-sky-50 mb-2">
-                        <span id="minutes" class="text-4xl md:text-6xl font-black text-sky-400">00</span>
-                    </div>
-                    <span class="text-xs font-bold text-slate-400 uppercase tracking-widest">דקות</span>
-                </div>
-                <div class="hidden md:flex text-4xl text-sky-200 self-center font-bold pb-6">:</div>
-                <div class="flex flex-col items-center">
-                    <div class="w-20 h-24 md:w-28 md:h-32 bg-white rounded-3xl time-card flex items-center justify-center border border-sky-50 mb-2">
-                        <span id="seconds" class="text-4xl md:text-6xl font-black text-sky-400">00</span>
-                    </div>
-                    <span class="text-xs font-bold text-slate-400 uppercase tracking-widest">שניות</span>
-                </div>
-            </div>
-
-            <div class="mt-12 bg-white px-8 py-4 rounded-3xl flex items-center gap-4 border border-sky-100 text-sky-700 shadow-sm">
-                <div class="bg-sky-500 p-2 rounded-xl text-white">
-                    <i class="fas fa-calendar-alt text-xl"></i>
-                </div>
-                <div>
-                    <p class="text-sm text-slate-400 font-medium text-right">זמן מדויק שנותר:</p>
-                    <p id="full-time-text" class="text-xl font-bold">מחשב זמן...</p>
-                </div>
+            <div class="glass-card p-6 text-center italic text-slate-400">
+                "ניהול זמן נכון הוא המפתח להצלחה."
             </div>
         </section>
 
-        <!-- Tab: Savings -->
-        <section id="tab-savings" class="tab-content space-y-6 hidden fade-in">
+        <!-- Saving Section -->
+        <section id="saving-section" class="hidden-section space-y-6">
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                <div class="bg-white p-6 rounded-3xl border border-slate-100 shadow-sm flex items-center gap-4">
-                    <div class="p-3 rounded-2xl text-white bg-blue-500 shadow-md"><i class="fas fa-wallet fa-lg"></i></div>
-                    <div><p class="text-xs text-slate-400 font-medium">בזבוזים</p><p id="balance-spending" class="text-2xl font-black text-slate-800">₪0</p></div>
+                <div class="glass-card p-6 text-center border-b-4 border-red-400">
+                    <h3 class="text-sm text-slate-500">בזבוזים</h3>
+                    <p class="text-3xl font-bold text-slate-800">₪<span id="bal-spend">0</span></p>
                 </div>
-                <div class="bg-white p-6 rounded-3xl border border-slate-100 shadow-sm flex items-center gap-4">
-                    <div class="p-3 rounded-2xl text-white bg-indigo-500 shadow-md"><i class="fas fa-chart-line fa-lg"></i></div>
-                    <div><p class="text-xs text-slate-400 font-medium">השקעה</p><p id="balance-investment" class="text-2xl font-black text-slate-800">₪0</p></div>
+                <div class="glass-card p-6 text-center border-b-4 border-green-400">
+                    <h3 class="text-sm text-slate-500">השקעה</h3>
+                    <p class="text-3xl font-bold text-slate-800">₪<span id="bal-invest">0</span></p>
                 </div>
-                <div class="bg-white p-6 rounded-3xl border border-slate-100 shadow-sm flex items-center gap-4">
-                    <div class="p-3 rounded-2xl text-white bg-emerald-500 shadow-md"><i class="fas fa-piggy-bank fa-lg"></i></div>
-                    <div><p class="text-xs text-slate-400 font-medium">חיסכון</p><p id="balance-savings" class="text-2xl font-black text-slate-800">₪0</p></div>
+                <div class="glass-card p-6 text-center border-b-4 border-blue-400">
+                    <h3 class="text-sm text-slate-500">חיסכון</h3>
+                    <p class="text-3xl font-bold text-slate-800">₪<span id="bal-save">0</span></p>
                 </div>
             </div>
 
-            <div class="bg-white p-8 rounded-3xl shadow-sm border border-slate-100">
-                <div class="flex justify-between items-start mb-6">
-                    <div>
-                        <h3 class="text-xl font-bold text-slate-800 text-right">חלוקת ה-30 שקלים השבועיים</h3>
-                        <p class="text-slate-500 text-sm text-right">איך לחלק את התקציב שקיבלת?</p>
+            <div class="glass-card p-8">
+                <h3 class="text-xl font-bold mb-4 text-sky-600">קבלת קצבה שבועית (30 ₪)</h3>
+                <p class="text-sm text-slate-500 mb-6">חלק את ה-30 שקלים שקיבלת היום בין הקטגוריות:</p>
+                
+                <div class="space-y-4">
+                    <div class="flex items-center gap-4">
+                        <label class="w-24 text-sm">בזבוז:</label>
+                        <input type="number" id="input-spend" class="flex-1 p-2 rounded-lg border border-sky-100 outline-none focus:ring-2 ring-sky-300" placeholder="0">
                     </div>
-                    <button onclick="getAiAdvice()" id="ai-btn" class="bg-sky-500 hover:bg-sky-600 text-white px-4 py-2 rounded-xl text-sm font-medium flex items-center gap-2 transition">
-                        <i class="fas fa-magic"></i> שאל את הבוט
-                    </button>
-                </div>
-
-                <div id="ai-advice-box" class="hidden mb-6 p-4 bg-sky-50 rounded-2xl border border-sky-100 text-sky-800 text-sm leading-relaxed animate-in zoom-in-95">
-                    <div class="font-bold mb-1 flex items-center gap-2 text-sky-700">✨ המלצת ה-AI:</div>
-                    <p id="ai-text">מחשב עצה...</p>
-                </div>
-
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8 text-right">
-                    <div>
-                        <label class="text-sm font-bold text-slate-600 mr-1">בזבוזים</label>
-                        <input type="number" id="in-spending" value="10" oninput="validateTotal()" class="w-full bg-slate-50 border-2 border-transparent focus:border-sky-300 focus:bg-white outline-none p-3 rounded-2xl transition text-center text-lg font-bold">
+                    <div class="flex items-center gap-4">
+                        <label class="w-24 text-sm">השקעה:</label>
+                        <input type="number" id="input-invest" class="flex-1 p-2 rounded-lg border border-sky-100 outline-none focus:ring-2 ring-sky-300" placeholder="0">
                     </div>
-                    <div>
-                        <label class="text-sm font-bold text-slate-600 mr-1">השקעה</label>
-                        <input type="number" id="in-investment" value="10" oninput="validateTotal()" class="w-full bg-slate-50 border-2 border-transparent focus:border-sky-300 focus:bg-white outline-none p-3 rounded-2xl transition text-center text-lg font-bold">
+                    <div class="flex items-center gap-4">
+                        <label class="w-24 text-sm">חיסכון:</label>
+                        <input type="number" id="input-save" class="flex-1 p-2 rounded-lg border border-sky-100 outline-none focus:ring-2 ring-sky-300" placeholder="0">
                     </div>
-                    <div>
-                        <label class="text-sm font-bold text-slate-600 mr-1">חיסכון</label>
-                        <input type="number" id="in-savings" value="10" oninput="validateTotal()" class="w-full bg-slate-50 border-2 border-transparent focus:border-sky-300 focus:bg-white outline-none p-3 rounded-2xl transition text-center text-lg font-bold">
-                    </div>
-                </div>
-
-                <div class="flex flex-col items-center">
-                    <div id="total-badge" class="mb-4 px-4 py-1 rounded-full text-sm font-bold bg-green-100 text-green-700">
-                        סה"כ: 30 / 30 ש"ח
-                    </div>
-                    <button onclick="saveDistribution()" class="w-full md:w-64 bg-slate-900 text-white py-3 rounded-2xl font-bold hover:bg-slate-800 transition shadow-lg active:scale-95">
-                        שמור חלוקה
+                    
+                    <div id="error-msg" class="text-red-500 text-sm hidden text-center">הסכום חייב להיות בדיוק 30 ₪</div>
+                    
+                    <button onclick="updateBalances()" class="w-full py-3 bg-sky-500 text-white rounded-xl font-bold hover:bg-sky-600 transition shadow-lg shadow-sky-200">
+                        עדכן יתרה
                     </button>
                 </div>
             </div>
         </section>
 
-        <!-- Tab: Stats -->
-        <section id="tab-stats" class="tab-content space-y-6 hidden fade-in">
-            <div class="bg-white p-6 rounded-3xl shadow-sm border border-slate-100">
-                <h3 class="text-xl font-bold mb-4 text-right">היסטוריית הפקדות</h3>
-                <div id="history-list" class="space-y-3">
-                    <div class="text-center py-10 text-slate-400">טוען נתונים...</div>
+        <!-- AI Advice Section -->
+        <section id="ai-section" class="hidden-section">
+            <div class="glass-card p-8">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-10 h-10 bg-sky-100 rounded-full flex items-center justify-center">
+                        🤖
+                    </div>
+                    <h3 class="text-xl font-bold text-sky-600">יועץ ה-AI שלך</h3>
                 </div>
+                
+                <div id="ai-chat-bubble" class="bg-sky-50 p-4 rounded-2xl border border-sky-100 mb-6 text-slate-700 min-h-[100px]">
+                    שלום מיכאל, אני כאן כדי לעזור לך להחליט איך לחלק את הכסף שלך בצורה הכי חכמה. לחץ על הכפתור כדי לקבל המלצה המבוססת על המצב הנוכחי שלך.
+                </div>
+
+                <button onclick="getAIAdvice()" class="w-full py-3 border-2 border-sky-500 text-sky-600 rounded-xl font-bold hover:bg-sky-50 transition">
+                    קבל המלצה חכמה
+                </button>
             </div>
         </section>
 
     </main>
 
-    <!-- Scripts -->
-    <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-app.js";
-        import { getAuth, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-auth.js";
-        import { getFirestore, doc, setDoc, onSnapshot, collection, addDoc } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-firestore.js";
-
-        // Global State
-        const firebaseConfig = JSON.parse(__firebase_config);
-        const app = initializeApp(firebaseConfig);
-        const auth = getAuth(app);
-        const db = getFirestore(app);
-        const appId = typeof __app_id !== 'undefined' ? __app_id : 'michael-savings-html';
-        const apiKey = ""; // API Key injected here
-
-        let currentUser = null;
-        let currentData = { spending: 0, investment: 0, savings: 0 };
-
-        // 1. Tab Management
-        window.showTab = (tabId) => {
-            document.querySelectorAll('.tab-content').forEach(t => t.classList.add('hidden'));
-            document.getElementById(`tab-${tabId}`).classList.remove('hidden');
-            
-            document.querySelectorAll('.nav-btn').forEach(b => {
-                b.classList.remove('bg-sky-100', 'text-sky-700', 'font-bold');
-                b.classList.add('text-slate-500');
-            });
-            const activeBtn = document.getElementById(`btn-${tabId}`);
-            activeBtn.classList.remove('text-slate-500');
-            activeBtn.classList.add('bg-sky-100', 'text-sky-700', 'font-bold');
+    <script>
+        // --- State Management ---
+        let balances = JSON.parse(localStorage.getItem('michael_balances')) || {
+            spend: 0,
+            invest: 0,
+            save: 0
         };
 
-        // 2. Countdown Logic
-        const updateTimer = () => {
+        // --- Navigation Logic ---
+        function showSection(id) {
+            document.querySelectorAll('section').forEach(s => s.classList.add('hidden-section'));
+            document.getElementById(id).classList.remove('hidden-section');
+            
+            document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+            document.getElementById('nav-' + id.split('-')[0]).classList.add('active');
+        }
+
+        // --- Timer Logic ---
+        function updateTimer() {
             const now = new Date();
             const nextSunday = new Date();
-            const currentDay = now.getDay();
-            let daysUntilSunday = 7 - currentDay;
-            if (currentDay === 0) daysUntilSunday = 7;
-
-            nextSunday.setDate(now.getDate() + daysUntilSunday);
+            
+            // Find next Sunday 00:00:00
+            nextSunday.setDate(now.getDate() + (7 - now.getDay()) % 7);
+            if (now.getDay() === 0) nextSunday.setDate(now.getDate() + 7); // If today is Sunday, target next week
+            
             nextSunday.setHours(0, 0, 0, 0);
 
             const diff = nextSunday - now;
+            
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const totalHours = Math.floor(diff / (1000 * 60 * 60));
+            const mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const secs = Math.floor((diff % (1000 * 60)) / 1000);
 
-            if (diff > 0) {
-                const d = Math.floor(diff / (1000 * 60 * 60 * 24));
-                const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
-                const m = Math.floor((diff / 1000 / 60) % 60);
-                const s = Math.floor((diff / 1000) % 60);
+            document.getElementById('t-hours').innerText = String(totalHours).padStart(2, '0');
+            document.getElementById('t-minutes').innerText = String(mins).padStart(2, '0');
+            document.getElementById('t-seconds').innerText = String(secs).padStart(2, '0');
 
-                document.getElementById('days').innerText = d.toString().padStart(2, '0');
-                document.getElementById('hours').innerText = h.toString().padStart(2, '0');
-                document.getElementById('minutes').innerText = m.toString().padStart(2, '0');
-                document.getElementById('seconds').innerText = s.toString().padStart(2, '0');
-                document.getElementById('full-time-text').innerText = `${d} ימים, ${h} שעות ו-${m} דקות`;
-            }
-        };
+            document.getElementById('days-summary').innerText = `עוד ${days} ימים ו-${totalHours % 24} שעות עד ליום ראשון הגדול!`;
+        }
+
         setInterval(updateTimer, 1000);
         updateTimer();
 
-        // 3. AI Logic
-        window.getAiAdvice = async () => {
-            const btn = document.getElementById('ai-btn');
-            const box = document.getElementById('ai-advice-box');
-            const text = document.getElementById('ai-text');
+        // --- Saving Logic ---
+        function updateUI() {
+            document.getElementById('bal-spend').innerText = balances.spend;
+            document.getElementById('bal-invest').innerText = balances.invest;
+            document.getElementById('bal-save').innerText = balances.save;
+            localStorage.setItem('michael_balances', JSON.stringify(balances));
+        }
 
-            btn.disabled = true;
-            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> חושב...';
-            box.classList.remove('hidden');
-            text.innerText = "הבוט מנתח את היתרות שלך...";
+        function updateBalances() {
+            const s = parseInt(document.getElementById('input-spend').value) || 0;
+            const i = parseInt(document.getElementById('input-invest').value) || 0;
+            const sa = parseInt(document.getElementById('input-save').value) || 0;
+            const errorMsg = document.getElementById('error-msg');
 
-            const prompt = `אתה יועץ פיננסי לילד מיכאל. מיכאל מקבל 30 ש"ח כל יום ראשון. יתרות נוכחיות: בזבוזים: ${currentData.spending}, השקעה: ${currentData.investment}, חיסכון: ${currentData.savings}. תן לו עצה קצרה וידידותית בעברית איך לחלק את ה-30 שקלים החדשים.`;
-
-            try {
-                const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
-                });
-                const result = await res.json();
-                text.innerText = result.candidates[0].content.parts[0].text;
-            } catch (err) {
-                text.innerText = "אופס, הייתה לי תקלה קטנה בחישוב.";
-            } finally {
-                btn.disabled = false;
-                btn.innerHTML = '<i class="fas fa-magic"></i> שאל את הבוט';
-            }
-        };
-
-        // 4. Data Logic
-        window.validateTotal = () => {
-            const s = Number(document.getElementById('in-spending').value);
-            const i = Number(document.getElementById('in-investment').value);
-            const sa = Number(document.getElementById('in-savings').value);
-            const total = s + i + sa;
-            const badge = document.getElementById('total-badge');
-            badge.innerText = `סה"כ: ${total} / 30 ש"ח`;
-            if (total === 30) {
-                badge.className = "mb-4 px-4 py-1 rounded-full text-sm font-bold bg-green-100 text-green-700";
-            } else {
-                badge.className = "mb-4 px-4 py-1 rounded-full text-sm font-bold bg-red-100 text-red-700";
-            }
-        };
-
-        window.saveDistribution = async () => {
-            if (!currentUser) return;
-            const s = Number(document.getElementById('in-spending').value);
-            const i = Number(document.getElementById('in-investment').value);
-            const sa = Number(document.getElementById('in-savings').value);
-            
             if (s + i + sa !== 30) {
-                alert("הסכום חייב להיות בדיוק 30 ש\"ח!");
+                errorMsg.classList.remove('hidden');
                 return;
             }
 
-            try {
-                await setDoc(doc(db, 'artifacts', appId, 'users', currentUser.uid, 'settings', 'financials'), {
-                    spending: currentData.spending + s,
-                    investment: currentData.investment + i,
-                    savings: currentData.savings + sa
-                });
-                await addDoc(collection(db, 'artifacts', appId, 'users', currentUser.uid, 'history'), {
-                    date: new Date().toISOString(),
-                    added: { spending: s, investment: i, savings: sa }
-                });
-                alert("נשמר בהצלחה!");
-            } catch (e) { console.error(e); }
-        };
+            errorMsg.classList.add('hidden');
+            balances.spend += s;
+            balances.invest += i;
+            balances.save += sa;
+            
+            // Clear inputs
+            document.getElementById('input-spend').value = '';
+            document.getElementById('input-invest').value = '';
+            document.getElementById('input-save').value = '';
+            
+            updateUI();
+            alert('היתרה עודכנה בהצלחה!');
+        }
 
-        // Auth & Listeners
-        signInAnonymously(auth);
-        onAuthStateChanged(auth, (user) => {
-            if (user) {
-                currentUser = user;
-                // Listen to balance
-                onSnapshot(doc(db, 'artifacts', appId, 'users', user.uid, 'settings', 'financials'), (snap) => {
-                    if (snap.exists()) {
-                        currentData = snap.data();
-                        document.getElementById('balance-spending').innerText = `₪${currentData.spending}`;
-                        document.getElementById('balance-investment').innerText = `₪${currentData.investment}`;
-                        document.getElementById('balance-savings').innerText = `₪${currentData.savings}`;
-                    }
-                });
-                // Listen to history
-                onSnapshot(collection(db, 'artifacts', appId, 'users', user.uid, 'history'), (snap) => {
-                    const list = document.getElementById('history-list');
-                    list.innerHTML = '';
-                    const docs = snap.docs.map(d => d.data()).sort((a,b) => new Date(b.date) - new Date(a.date));
-                    if (docs.length === 0) list.innerHTML = '<div class="text-center py-10 text-slate-400">אין הפקדות עדיין.</div>';
-                    docs.forEach(item => {
-                        const div = document.createElement('div');
-                        div.className = "flex justify-between items-center p-4 bg-slate-50 rounded-2xl animate-in fade-in";
-                        div.innerHTML = `
-                            <div class="flex gap-4">
-                                <span class="text-xs text-slate-400 self-center">${new Date(item.date).toLocaleDateString('he-IL')}</span>
-                                <div class="flex gap-2">
-                                    <span class="px-2 py-0.5 bg-blue-100 text-blue-700 rounded text-xs">ב: ${item.added.spending}</span>
-                                    <span class="px-2 py-0.5 bg-indigo-100 text-indigo-700 rounded text-xs">ה: ${item.added.investment}</span>
-                                    <span class="px-2 py-0.5 bg-emerald-100 text-emerald-700 rounded text-xs">ח: ${item.added.savings}</span>
-                                </div>
-                            </div>
-                            <div class="font-bold text-slate-700">₪30</div>
-                        `;
-                        list.appendChild(div);
-                    });
-                });
-            }
-        });
+        // --- AI Logic (Simulation) ---
+        function getAIAdvice() {
+            const bubble = document.getElementById('ai-chat-bubble');
+            bubble.innerText = "מנתח נתונים... 🧠";
+            
+            setTimeout(() => {
+                let advice = "";
+                if (balances.save < balances.spend) {
+                    advice = "מיכאל, שמתי לב שאתה מוציא יותר ממה שאתה חוסך. המלצה שלי ליום ראשון הקרוב: שים 15 ₪ בחיסכון, 10 ₪ בהשקעה ורק 5 ₪ לבזבוזים. זה יעזור לך לבנות ביטחון כלכלי.";
+                } else if (balances.invest < 50) {
+                    advice = "החיסכון שלך נראה מעולה! כדאי להתחיל להגדיל את מרכיב ההשקעה. ביום ראשון כדאי לשים 20 ₪ בהשקעות ו-10 ₪ בחיסכון. תן לכסף שלך לעבוד בשבילך.";
+                } else {
+                    advice = "אתה פועל בצורה מאוזנת מאוד! ההמלצה שלי היא להמשיך בחלוקה של 10-10-10 לכל הקטגוריות כדי לשמור על היציבות.";
+                }
+                bubble.innerText = advice;
+            }, 1000);
+        }
 
+        // Initialize UI
+        updateUI();
     </script>
 </body>
 </html>
